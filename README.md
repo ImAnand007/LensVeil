@@ -1,12 +1,19 @@
 # LensVeil
 
-LensVeil is a local photo gallery with in-browser face search. It opens empty, ready for your own photos.
+LensVeil helps you pull out the photos of one person from a larger album. Import the pictures, choose a selfie and review possible matches in the browser, including matches in group photos.
 
 ## Run locally
 
 With dependencies installed, double-click **Start LensVeil.cmd** on Windows or run `npm run dev`. Wait for Ready, then open [LensVeil](http://127.0.0.1:3100/). Press Ctrl+C in the server window to stop it.
 
-For a fresh checkout, install Node.js and run `npm ci` first. To serve a production build, run `npm run build` followed by `npm start`. Both modes use the same local port, so run only one at a time.
+For a fresh checkout, install Node.js and run these commands from the repository root.
+
+```sh
+npm ci
+npm run dev
+```
+
+To serve a production build, run `npm run build` followed by `npm start`. Both modes use the same local port, so run only one at a time.
 
 ## Find your photos
 
