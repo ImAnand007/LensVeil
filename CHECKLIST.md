@@ -2,19 +2,19 @@
 
 Checked on 25 December 2026. Update a line when it changes, and check the whole list before you publish.
 
-10 done, 14 to do, 1 need you, 15 not needed.
+6 done, 16 to do, 1 need you, 17 not needed.
 
 ## Tests and releases
 
 | | Item | Status | Note |
 |---|---|---|---|
 | [ ] | CI/CD | To do | No git repository or automatic checks yet. |
-| [x] | Unit tests | Done | 7 of 7 passed on 25 December. Lint, type checking and the production build passed too. |
-| [x] | Smoke tests | Done | All 4 smoke tests and 21 Chrome tests passed, including group face matches, saved uploads and removal of samples. The camera was simulated. |
+| [x] | Unit tests | Done | 3 of 3 passed on 25 December. |
+| [ ] | Smoke tests | To do | tests/smoke.mjs and tests/browser.mjs exist. Not run in this check, because the computer was busy. |
 | [x] | Regression tests | Done | tests/gallery.test.mjs is run again after changes. |
-| [x] | Dependency audit | Done | 184 packages checked on 25 December: no known problems. |
+| [x] | Dependency audit | Done | 229 packages checked on 25 December: no known problems. |
 | [ ] | Tested on several devices | To do | Not tested on a real phone or tablet. |
-| [x] | Tested on slow networks | Done | The mobile gallery was interactive in 1.38 seconds in Chrome at a simulated 3 Mbps with 150 ms latency. This measures the gallery before face search loads. |
+| [ ] | Tested on slow networks | To do | Not measured. |
 | – | Staging environment | Not needed | Runs only on your PC. Needed once it is online. |
 | [ ] | Rollback plan for bad deploys | To do | No git history. The 24 December backup in _backup_2026-12-24 is the only way back. |
 
@@ -39,7 +39,7 @@ Checked on 25 December 2026. Update a line when it changes, and check the whole 
 | [ ] | Performance monitoring | To do | No measurements are kept. |
 | – | Analytics | Not needed | Not online. |
 | – | Spend caps and billing alerts | Not needed | Face search runs in the browser, so there is no bill. |
-| [ ] | Database or data backup | To do | Photos stay in the browser. There is no way to save a copy of the album. |
+| – | Database or data backup | Not needed | No database. |
 | [x] | Restore actually tested | Done | The 24 December project backup was unpacked on 25 December: all 390 files across all projects came back. Work done after that date is not in it. |
 | – | Caching | Not needed | Not online. |
 | – | Custom domain and SSL | Not needed | Not online. |
@@ -57,14 +57,14 @@ Checked on 25 December 2026. Update a line when it changes, and check the whole 
 
 | | Item | Status | Note |
 |---|---|---|---|
-| [ ] | 404, 500, empty and loading states | To do | The start of the gallery has an empty state. No 404 or error page of its own. |
+| [ ] | 404, 500, empty and loading states | To do | No 404 or error page of its own. |
 | [ ] | Accessibility | To do | No full keyboard or screen reader check. |
 | [ ] | SEO and AEO (sitemap, robots.txt, structured data) | To do | No sitemap or robots.txt. |
 | [ ] | OG images and favicon | To do | Has a favicon, no share image. |
-| [ ] | Optimised images | To do | Not checked. The public folder is 14 MB, including the face models. |
-| [ ] | Privacy policy and terms | To do | The README explains what stays on the device. The site needs the same text as a page, because it handles faces. |
+| [ ] | Optimised images | To do | Not checked. |
+| [ ] | Privacy policy and terms | To do | Needs a privacy page before going online, because it handles faces. |
 | – | Cookie consent | Not needed | Sets no cookies. |
-| [x] | People can delete their account and data | Done | “Remove photo” and “Clear my photos”, described in the README. |
+| – | People can delete their account and data | Not needed | No accounts. |
 | – | Password reset | Not needed | No accounts. |
 | – | Email verification | Not needed | No accounts. |
-| [x] | README | Done | README.md |
+| [ ] | README | To do | None yet. Say how it differs from LensVeil. |

@@ -1,11 +1,56 @@
-// A lens with a veil drawn across it: slats that thin out until the view is clear.
-export function Logo({ size = 28 }: { size?: number }) {
+"use client";
+
+import * as React from "react";
+
+export function Logo({ size = 32, className }: { size?: number; className?: string }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="currentColor" aria-hidden>
-      <clipPath id="lens"><circle cx="20" cy="20" r="19"/></clipPath>
-      <g clipPath="url(#lens)">
-        <path d="M0 0h16v40H0zM18.5 0h6v40h-6zM27.5 0h4v40h-4zM34.5 0h2.4v40h-2.4z"/>
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+    >
+      <g>
+        {/* Lens aperture rings */}
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="6.5" opacity={0.6} />
+        <circle cx="12" cy="12" r="4" opacity={0.4} />
+
+        {/* Three aperture blades forming a "V" for veil */}
+        <path d="M3 12 a9 9 0 0 1 9 0" />
+        <path d="M21 12 a9 9 0 0 1 -9 0" />
+        <path d="M12 3 a9 9 0 0 1 0 18" />
+
+        {/* Picture-in-lens dot (the "picture in it" spark) */}
+        <circle cx="12" cy="12" r="1.2" fill="currentColor" />
       </g>
+    </svg>
+  );
+}
+
+export function LogoText({ size = 16 }: { size?: number } = {}) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="text-current"
+    >
+      <path d="M2 12h20" />
+      <path d="M12 2v20" />
+      <circle cx="12" cy="12" r="3" />
+      <line x1="12" y1="9" x2="12" y2="15" />
+      <line x1="9" y1="12" x2="15" y2="12" />
     </svg>
   );
 }

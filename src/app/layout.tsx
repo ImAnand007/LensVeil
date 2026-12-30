@@ -1,24 +1,26 @@
 import type { Metadata } from "next";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import { savedFlag } from "@/lib/savedAlbum";
-import "@fontsource-variable/archivo/wdth.css";
+import { SmoothScrollProvider } from "@/components/SmoothScrollProvider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "LensVeil · Photo gallery",
+  title: "LensVeil | Local Portrait Gallery Demo",
   robots: { index: false, follow: false },
-  description: "Find your photos with a selfie, browse group shots and edit images locally in your browser.",
+  description:
+    "Explore sample portraits, local image similarity, and interactive frosted glass effects. This demo provides no access control.",
 };
 
-// Hide the empty start screen before the first paint when saved uploads are about to appear.
-const restoring = `try{if(localStorage.getItem("${savedFlag}"))document.documentElement.dataset.restoring=""}catch{}`;
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body>
-        <script dangerouslySetInnerHTML={{ __html: restoring }}/>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="min-h-screen font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+        <SmoothScrollProvider>
+          <ThemeProvider>{children}</ThemeProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );
